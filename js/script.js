@@ -48,3 +48,24 @@ if (f) {
         window.open(whatsappURL, '_blank');
     });
 }
+// Scroll Reveal Animation
+document.addEventListener("DOMContentLoaded", function () {
+
+    const revealElements = document.querySelectorAll(".rv");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+});
