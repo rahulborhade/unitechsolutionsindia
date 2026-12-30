@@ -35,7 +35,7 @@ a {
 }
 
 .wrap {
-    max-width: 1160px;
+    /* max-width: 1160px; */
     margin: auto;
     padding: 0 20px
 }
@@ -60,6 +60,7 @@ a {
 
 .hdr {
     position: sticky;
+    padding: 10px 80px;
     top: 0;
     background: #fff;
     box-shadow: 0 1px 0 #e3e7ee, 0 4px 14px #1b2a7a14;
