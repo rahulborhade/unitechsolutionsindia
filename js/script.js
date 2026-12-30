@@ -48,24 +48,53 @@ if (f) {
         window.open(whatsappURL, '_blank');
     });
 }
-// Scroll Reveal Animation
-document.addEventListener("DOMContentLoaded", function () {
 
-    const revealElements = document.querySelectorAll(".rv");
+// Shared site interactions: reveal animations, mobile navigation and back-to-top.
+document.addEventListener('DOMContentLoaded', function () {
+    // Reveal elements when they enter the viewport.
+    var revealItems = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+    } else {
+        revealItems.forEach(function (item) { item.classList.add('in'); });
+    }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("in");
-                observer.unobserve(entry.target);
-            }
+    // Mobile navigation.
+    var burger = document.querySelector('.burger');
+    var nav = document.querySelector('.nav');
+    if (burger && nav) {
+        burger.addEventListener('click', function () {
+            var isOpen = nav.classList.toggle('open');
+            burger.setAttribute('aria-expanded', String(isOpen));
         });
-    }, {
-        threshold: 0.1
-    });
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                nav.classList.remove('open');
+                burger.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
 
-    revealElements.forEach(element => {
-        observer.observe(element);
-    });
+    // Back-to-top button.
+    var topButton = document.querySelector('.top');
+    if (topButton) {
+        window.addEventListener('scroll', function () {
+            topButton.classList.toggle('on', window.scrollY > 500);
+        });
+        topButton.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 
+    // Keep the footer year current.
+    var year = document.getElementById('yr');
+    if (year) year.textContent = new Date().getFullYear();
 });
